@@ -1,82 +1,101 @@
-# projeto-1
+# 🐾 Pet Amigo
 
-Aplicação web construída com [Next.js](https://nextjs.org) (App Router). O projeto está no estágio inicial: a estrutura de pastas e a configuração base estão prontas, mas `app/page.tsx` ainda é a página padrão do `create-next-app`.
+Landing page institucional de um petshop, feita com [Next.js](https://nextjs.org) (App Router). É um site de página única, em português, que apresenta os serviços da loja e direciona o visitante para o agendamento pelo WhatsApp.
 
-## Tech Stack
+> O nome do repositório é `projeto_claude_code` e o do pacote é `projeto-1`. O endereço, o telefone e o horário exibidos no site são dados de exemplo.
 
-**Instalado hoje** (`package.json`):
+## Funcionalidades
 
-- Next.js 16.5 (App Router, Turbopack) e React 19
-- TypeScript 5
-- Tailwind CSS 4 (via `@tailwindcss/turbopack`)
-- ESLint 10 com `eslint-config-next`
+A página inicial (`app/page.tsx`) é composta por:
+
+| Seção     | Componente                   | Conteúdo                                                    |
+| --------- | ---------------------------- | ----------------------------------------------------------- |
+| Cabeçalho | `components/site-header.tsx` | Menu fixo com links para as seções e botão "Agendar"        |
+| Destaque  | `components/hero.tsx`        | Chamada principal e botões "Agendar banho" e "Ver serviços" |
+| Serviços  | `components/services.tsx`    | Banho e tosa, veterinário, hotelzinho, loja e rações        |
+| Sobre     | `components/about.tsx`       | Diferenciais do petshop                                     |
+| Contato   | `components/contact.tsx`     | Endereço, telefone, horário e link para o WhatsApp          |
+| Rodapé    | `components/site-footer.tsx` | Direitos reservados                                         |
+
+O layout é responsivo, com navegação por âncoras e rolagem suave. Todos os componentes são Server Components, e o projeto ainda não tem formulários, banco de dados nem autenticação.
+
+## Tecnologias
+
+- [Next.js](https://nextjs.org) 16.5.1 (App Router)
+- [React](https://react.dev) 19.3.1
+- [TypeScript](https://www.typescriptlang.org) 5 em modo `strict`
+- [Tailwind CSS](https://tailwindcss.com) 4.3.3, carregado via `@tailwindcss/turbopack`
+- [ESLint](https://eslint.org) 10 com `eslint-config-next`
 - Fontes Geist e Geist Mono via `next/font`
 
-**Previsto, ainda não instalado** (descrito em `CLAUDE.md`): shadcn/ui, React Hook Form, Zod e Supabase.
+**Previstas nas convenções do projeto, ainda não instaladas:** shadcn/ui, React Hook Form, Zod e Supabase.
 
-## Primeiros passos
+## Como rodar
 
-Pré-requisito: Node.js compatível com o Next.js 16 e npm.
+Pré-requisitos: Node.js 20.9 ou superior e npm.
 
 ```bash
+git clone https://github.com/marcosweiss/projeto_claude_code.git
+cd projeto_claude_code
 npm install
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). A página atualiza ao editar `app/page.tsx`.
+Abra [http://localhost:3000](http://localhost:3000). No momento, nenhuma variável de ambiente é necessária.
 
 ## Scripts
 
-| Comando              | Descrição                                |
-| -------------------- | ---------------------------------------- |
-| `npm run dev`        | Servidor de desenvolvimento (porta 3000) |
-| `npm run build`      | Build de produção                        |
-| `npm run start`      | Executa o build de produção              |
-| `npm run lint`       | Roda o ESLint                            |
-| `npm run type-check` | Checagem de tipos (`tsc --noEmit`)       |
+| Comando              | Descrição                           |
+| -------------------- | ----------------------------------- |
+| `npm run dev`        | Servidor de desenvolvimento         |
+| `npm run build`      | Build de produção                   |
+| `npm run start`      | Executa o build de produção         |
+| `npm run lint`       | Roda o ESLint                       |
+| `npm run type-check` | Checagem de tipos (`tsc --noEmit`)  |
 
-Não há script de testes configurado.
+Não há testes configurados.
 
 ## Estrutura
 
 ```
-app/            Rotas (App Router), layout raiz e estilos globais
-actions/        Server Actions (mutações)
-components/     Componentes de feature
-components/ui/  Primitivos reutilizáveis (shadcn)
-lib/            Helpers, clients e configurações
-types/          Tipos globais e schemas Zod compartilhados
+app/            Rota inicial, layout raiz e estilos globais
+components/     Seções da landing page
+components/ui/  Primitivos reutilizáveis (vazia)
+actions/        Server Actions (vazia)
+lib/            Helpers e configurações (vazia)
+types/          Tipos e schemas compartilhados (vazia)
 public/         Arquivos estáticos
+.claude/        Regras e skills do Claude Code
 ```
 
-`actions/`, `components/ui/`, `lib/` e `types/` ainda estão vazias (só contêm `.gitkeep`).
+## Identidade visual
+
+As cores e fontes são definidas no bloco `@theme` de `app/globals.css`:
+
+| Token        | Valor     | Uso                  |
+| ------------ | --------- | -------------------- |
+| `cream`      | `#fff8ee` | Fundo                |
+| `brand`      | `#f59e0b` | Botões e destaques   |
+| `brand-dark` | `#92400e` | Títulos e hover      |
+| `foreground` | `#3b2a1a` | Texto                |
 
 ## Configuração do Next.js
 
-`next.config.ts` habilita:
+O `next.config.ts` habilita `cacheComponents`, `partialPrefetching` e a regra do Turbopack que processa os arquivos CSS com o Tailwind.
 
-- `cacheComponents` e `partialPrefetching`
-- Regra do Turbopack para processar `*.css` com `@tailwindcss/turbopack`
-
-Esta versão do Next.js tem mudanças incompatíveis com versões anteriores. Antes de escrever código, consulte a documentação local em `node_modules/next/dist/docs/` (veja `AGENTS.md`).
+Esta versão do Next.js tem mudanças incompatíveis com versões anteriores. Antes de escrever código, consulte a documentação em `node_modules/next/dist/docs/` (veja [`AGENTS.md`](./AGENTS.md)).
 
 ## Convenções
 
 As regras completas estão em [`CLAUDE.md`](./CLAUDE.md). Em resumo:
 
-- Server Components por padrão. Use `'use client'` só com hooks, eventos ou APIs do browser.
-- Mutações via Server Actions em `actions/`. Nunca acesse o banco direto de Client Components.
-- Sem `any` explícito (use `unknown` com type guard). Apenas ES modules.
-- Apenas Tailwind para estilos.
+- Server Components por padrão. Use `'use client'` só com hooks, eventos ou APIs do navegador.
+- Sem `any` explícito e apenas ES modules.
+- Estilos somente com Tailwind.
 - Arquivos em kebab-case e componentes em PascalCase.
-- Variáveis `NEXT_PUBLIC_*` só para valores seguros no client. Segredos ficam em Server Actions ou Route Handlers.
-- Antes de concluir uma série de mudanças, rode `npm run type-check && npm run lint`.
-- Branches `feat/`, `fix/` ou `chore/` + descrição em kebab-case. Commits em inglês, no imperativo.
-
-## Variáveis de ambiente
-
-Ainda não há `.env.example` nem `.env.local`. Quando existir um `.env.example`, copie-o para `.env.local` ao clonar o projeto.
+- Rode `npm run type-check && npm run lint` após uma série de mudanças.
+- Branches `feat/`, `fix/` ou `chore/`. Commits em inglês, no imperativo.
 
 ## Deploy
 
-O caminho mais simples é a [Vercel](https://vercel.com/new). Veja também a [documentação de deploy do Next.js](https://nextjs.org/docs/app/building-your-application/deploying).
+O caminho mais simples é a [Vercel](https://vercel.com/new). Veja também a [documentação de deploy do Next.js](https://nextjs.org/docs/app/getting-started/deploying).
