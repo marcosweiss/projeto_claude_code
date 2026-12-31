@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* O site só tem tema claro: sem isto, `dark:` seguiria o sistema operacional. */
+@custom-variant dark (&:is(.dark *));
+
 :root {
   --background: #fff8ee;
   --foreground: #3b2a1a;
@@ -11,6 +14,15 @@
   --color-cream: #fff8ee;
   --color-brand: #f59e0b;
   --color-brand-dark: #92400e;
+  /* Tokens semânticos usados pelos componentes shadcn/ui */
+  --color-primary: #92400e;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f6ead9;
+  --color-muted-foreground: #6b5a4a;
+  --color-border: #e7d8c3;
+  --color-input: #9a8269;
+  --color-ring: #92400e;
+  --color-destructive: #b91c1c;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

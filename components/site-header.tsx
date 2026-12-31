@@ -1,6 +1,7 @@
 const links = [
   { href: "#servicos", label: "Serviços" },
   { href: "#sobre", label: "Sobre" },
+  { href: "#depoimentos", label: "Depoimentos" },
   { href: "#contato", label: "Contato" },
 ];
 
@@ -11,7 +12,7 @@ export function SiteHeader() {
         <a href="#" className="text-xl font-bold text-brand-dark">
           🐾 Pet Amigo
         </a>
-        <nav className="hidden items-center gap-8 text-sm font-medium sm:flex">
+        <nav className="hidden items-center gap-5 text-sm font-medium sm:flex">
           {links.map((link) => (
             <a
               key={link.href}

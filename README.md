@@ -1,4 +1,4 @@
-# 🐾 Pet Amigo
+# 🐾 Projeto Petshop Feliz Aula
 
 Landing page institucional de um petshop, feita com [Next.js](https://nextjs.org) (App Router). É um site de página única, em português, que apresenta os serviços da loja e direciona o visitante para o agendamento pelo WhatsApp.
 
@@ -14,10 +14,11 @@ A página inicial (`app/page.tsx`) é composta por:
 | Destaque  | `components/hero.tsx`        | Chamada principal e botões "Agendar banho" e "Ver serviços" |
 | Serviços  | `components/services.tsx`    | Banho e tosa, veterinário, hotelzinho, loja e rações        |
 | Sobre     | `components/about.tsx`       | Diferenciais do petshop                                     |
-| Contato   | `components/contact.tsx`     | Endereço, telefone, horário e link para o WhatsApp          |
+| Depoimentos | `app/_components/testimonials/` | Relatos ilustrativos de tutores |
+| Contato | `app/_components/contact/` | Endereço, telefone, horário e formulário que abre o WhatsApp |
 | Rodapé    | `components/site-footer.tsx` | Direitos reservados                                         |
 
-O layout é responsivo, com navegação por âncoras e rolagem suave. Todos os componentes são Server Components, e o projeto ainda não tem formulários, banco de dados nem autenticação.
+O layout é responsivo, com navegação por âncoras e rolagem suave. Os componentes são Server Components, exceto o formulário de contato e os primitivos que exigem o navegador. O formulário é validado com Zod e abre o WhatsApp com a mensagem preenchida: nada é armazenado em servidor. O projeto não tem banco de dados nem autenticação.
 
 ## Tecnologias
 
@@ -27,12 +28,13 @@ O layout é responsivo, com navegação por âncoras e rolagem suave. Todos os c
 - [Tailwind CSS](https://tailwindcss.com) 4.3.3, carregado via `@tailwindcss/turbopack`
 - [ESLint](https://eslint.org) 10 com `eslint-config-next`
 - Fontes Geist e Geist Mono via `next/font`
+- [shadcn/ui](https://ui.shadcn.com), [React Hook Form](https://react-hook-form.com) e [Zod](https://zod.dev)
 
-**Previstas nas convenções do projeto, ainda não instaladas:** shadcn/ui, React Hook Form, Zod e Supabase.
+**Previstas nas convenções do projeto, ainda não instaladas:** Supabase.
 
 ## Como rodar
 
-Pré-requisitos: Node.js 20.9 ou superior e npm.
+Pré-requisitos: Node.js 22.13 ou superior e npm.
 
 ```bash
 git clone https://github.com/marcosweiss/projeto_claude_code.git
@@ -59,10 +61,13 @@ Não há testes configurados.
 
 ```
 app/            Rota inicial, layout raiz e estilos globais
-components/     Seções da landing page
-components/ui/  Primitivos reutilizáveis (vazia)
+app/_components/   Depoimentos e contato
+app/_data-access/  Dados de depoimentos e contato
+components/     Demais seções da landing page
+components/ui/  Primitivos do shadcn/ui
+hooks/          Hooks reutilizáveis
 actions/        Server Actions (vazia)
-lib/            Helpers e configurações (vazia)
+lib/            Helpers e configurações
 types/          Tipos e schemas compartilhados (vazia)
 public/         Arquivos estáticos
 .claude/        Regras e skills do Claude Code
